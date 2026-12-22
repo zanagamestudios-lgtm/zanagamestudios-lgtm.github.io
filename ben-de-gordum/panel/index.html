@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https://umhymvjjzsauoqajzhki.supabase.co; connect-src https://umhymvjjzsauoqajzhki.supabase.co; base-uri 'none'; form-action 'none'">
+<title>Ben de Gördüm belediye paneli</title>
+<link rel="icon" href="../icon.png">
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+<noscript>Panel için tarayıcınızda JavaScript açık olmalı.</noscript>
+
+<main id="giris" hidden>
+  <img src="../icon.png" alt="" width="72" height="72">
+  <h1>Belediye paneli</h1>
+  <p>Vatandaşların kurumunuza yazdığı bildirimleri görün, birime yönlendirin, yanıtlayın.</p>
+  <form id="girisForm">
+    <label for="kod">Davet kodu</label>
+    <input id="kod" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="xxxxxx-xxxxxx-xxxxxx-xxxxxx" required>
+    <p id="girisHata" class="hata" role="alert"></p>
+    <button class="ana" id="girisDugme">Paneli aç</button>
+  </form>
+  <p class="kucuk">Kod tek kullanımlıktır ve bu tarayıcıyı kurumunuza bağlar. Ortak bilgisayarda işiniz bitince çıkış yapın.
+    Kod için: <a href="mailto:zanagamestudios@gmail.com?subject=Belediye%20paneli">zanagamestudios@gmail.com</a></p>
+  <p><a href="?ornek">Örnek veriyle dene</a></p>
+</main>
+
+<div id="panel" hidden>
+  <p id="ornekSerit" hidden>Örnek veri: bu ekrandaki kurum, bildirimler ve yanıtlar gerçek değildir. <a href="./">Girişe dön</a></p>
+  <header>
+    <div><h1 id="kurum"></h1><p id="yetkili"></p></div>
+    <div class="dugmeler">
+      <button id="yenile">Yenile</button>
+      <button id="excel">Excel’e aktar</button>
+      <button id="cikis">Çıkış</button>
+    </div>
+  </header>
+  <dl id="sayilar"></dl>
+  <div class="suz">
+    <div id="sekmeler" role="group" aria-label="Duruma göre süz"></div>
+    <label class="gizli" for="ara">Ara</label><input id="ara" type="search" placeholder="Ara: cadde, konu, kayıt no">
+    <label class="gizli" for="konu">Konu</label><select id="konu"></select>
+    <label class="gizli" for="sira">Sıralama</label>
+    <select id="sira"><option value="dogru">En çok doğrulanan</option><option value="eski">En eski</option><option value="yeni">En yeni</option></select>
+  </div>
+  <p id="hata" class="hata" role="alert"></p>
+  <div class="govde">
+    <ul id="liste"></ul>
+    <section id="ayrinti" aria-live="polite"></section>
+  </div>
+  <footer>Bildirimler herkese açık kayıtlardır; yazanın adı panelde gösterilmez. Bunlar saha ihbarıdır, resmî dilekçe yerine geçmez.</footer>
+</div>
+<div id="bildiri" role="status" hidden></div>
+<script src="panel.js"></script>
+</body>
+</html>
